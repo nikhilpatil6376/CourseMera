@@ -22,7 +22,7 @@ app.use('/ping', (req, res) => {
     res.send('Pong');
 });
 
-app.use('api/v1/user', userRoutes);
+app.use('/api/v1/user', userRoutes);
 
 app.all('*', (req, res) => {
     res.status(404).send('OPPS!! 4040 page not found');

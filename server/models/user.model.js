@@ -1,6 +1,8 @@
 import {Schema, model } from 'mongoose';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import crypto from 'crypto';
+import { type } from 'os';
 
 const userSchema = new Schema({
     fullName: {
@@ -38,26 +40,30 @@ const userSchema = new Schema({
         secure_url:{
             type: String,
         },
-        forgotPasswordToken: String,
-        forgotPasswordExpiry: Date,
+    },
+    forgotPasswordToken: {
+        type : String,
+    },
+    forgotPasswordExpiry: {
+        type : Date,
     }
 },{
     timestamps: true
 });
 
-userSchema.pre('save', async function() {
+userSchema.pre('save', async function(next) {
     if(!this.isModified('password')){
         return next();
     }
     this.password = await bcrypt.hash(this.password, 10);
 });
 
-userSchema.method = {
+userSchema.methods = {
     comparePassword: async function (plainTextPassword) {
         return await bcrypt.compare(plainTextPassword, this.password);
     },
 
-    generateJWTToken: function() {
+    generateJWTToken: async function() {
         return jwt.sign(
             {id: this._id, role: this.role, email: this.email, subscription: this.subscription},
             process.env.JWT_SECRET,
@@ -65,6 +71,17 @@ userSchema.method = {
                 expiresIn: process.env.JWT_EXPIRY
             }
         )
+    },
+
+    generatePasswordToken: async function() {
+        const resetToken = crypto.randomBytes(20).toString('hex');
+        this.forgotPasswordToken = crypto
+            .createHash('sha256')
+            .update(resetToken)
+            .digest('hex')
+        ;
+        this.forgotPasswordExpiry = Date.now() + 15 * 60 * 1000; //15 min from now
+         return resetToken;
     }
 }
 

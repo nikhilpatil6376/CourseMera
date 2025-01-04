@@ -1,12 +1,8 @@
 const errorMiddleware = (error, req, res, next) => {
-
-    req.statusCode = req.statusCode || 500;
-    req.message = req.message || "Something went wrong";
-
-    res.status().json({
+    res.status(req.statusCode || 500).json({
         success: false,
-        message: req.message,
-        stack: error.satck
+        message: req.message || "Something went wrong",
+        stack: process.env.NODE_ENV === 'production' ? null : error.stack
     });
 }
 
