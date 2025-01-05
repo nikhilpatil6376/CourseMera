@@ -29,8 +29,8 @@ const register = async (req, res, next) => {
         email,
         password,
         avatar: {
-            public_id: email,
-            secure_url: 'https://res.cloudinary.com',
+            public_id: 'DUMMY_ID',
+            secure_url: 'DUMMY_URL',
         }
     });
 
