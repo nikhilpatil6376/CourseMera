@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { getAllCourses, getLecturesByCourseId, createCourse, updateCourse, deleteCourse, addLectureToCourseById } from '../controllers/course.controller.js';
-import { isLoggedIn, authorizedRoles } from '../middlewares/auth.middleware.js';
+import { isLoggedIn, authorizedRoles, authorizedSubscriber } from '../middlewares/auth.middleware.js';
 import upload from '../middlewares/multer.middleware.js';
 
 const router = Router();
@@ -19,7 +19,7 @@ router
     .route('/:courseId')
     .get(
         isLoggedIn,
-        authorizedRoles('ADMIN'), 
+        authorizedSubscriber, 
         getLecturesByCourseId
     )
     .put(

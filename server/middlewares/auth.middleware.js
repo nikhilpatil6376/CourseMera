@@ -44,7 +44,35 @@ const authorizedRoles = (...roles) => async (req, res, next) => {
     next();
 }
 
+const authorizedSubscriber = async (req, res, next) => {
+    const token = req.cookies.token;
+
+    // Decode the token
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    // Fetch the user from the database
+    const user = await User.findById(decoded.id);
+
+    if (!user) {
+        return next(new AppError('User not found', 404));
+    }
+
+    const subcriptionStatus = user.subscription.status;
+    const currentRole = user.role;
+
+    if(currentRole !== 'ADMIN' && subcriptionStatus !== 'active' ){
+        return next(
+            new AppError(
+                'Please subscribe to access this route', 403
+            )
+        )
+    }
+    
+    next();
+}
+
  export {
     isLoggedIn,
-    authorizedRoles
+    authorizedRoles,
+    authorizedSubscriber
  };
