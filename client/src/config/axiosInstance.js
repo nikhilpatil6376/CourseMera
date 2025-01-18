@@ -1,9 +1,11 @@
 import axios from "axios";
 
-const BASE_URL = "http://localhost:8080/api/v1";
-const axiosInstance = axios.create();
-
-axiosInstance.defaults.baseURL = BASE_URL;
-axiosInstance.defaults.timeout = 2500;
+const axiosInstance = axios.create({
+    baseURL: "/api/v1",
+    headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+    },
+});
 
 export default axiosInstance;
