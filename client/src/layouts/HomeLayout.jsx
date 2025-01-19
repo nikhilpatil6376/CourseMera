@@ -77,10 +77,10 @@ function HomeLayout({ children }) {
                         {!isLoggedIn ? (
                             <li className="absolute bottom-4 w-[90%]">
                                 <div className="w-full flex items-center justify-center">
-                                    <button className="btn-primary px-4 py-1 font-semibold rounded-md w-full">
+                                    <button className="bg-pink-500 text-white px-4 py-1 font-semibold rounded-md w-full">
                                         <Link to="/signin">Login</Link>
                                     </button>
-                                    <button className="btn-secondary px-4 py-1 font-semibold rounded-md w-full">
+                                    <button className="bg-violet-500 text-white px-4 py-1 font-semibold rounded-md w-full">
                                         <Link to="/signup">Signup</Link>
                                     </button>
                                 </div>
@@ -88,10 +88,10 @@ function HomeLayout({ children }) {
                         ) : (
                             <li className="absolute bottom-4 w-[90%]">
                                 <div className="w-full flex items-center justify-center">
-                                    <button className="btn-primary px-4 py-1 font-semibold rounded-md w-full">
+                                    <button className="bg-pink-500 text-white px-4 py-1 font-semibold rounded-md w-full">
                                         <Link to="/user/profile">Profile</Link>
                                     </button>
-                                    <button className="btn-secondary px-4 py-1 font-semibold rounded-md w-full">
+                                    <button className="bg-violet-500 text-white px-4 py-1 font-semibold rounded-md w-full">
                                         <Link onClick={onLogout}>Logout</Link>
                                     </button>
                                 </div>
