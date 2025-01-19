@@ -42,6 +42,23 @@ export const login = createAsyncThunk("/auth/signin", async (data) => {
     }
 })
 
+export const logout = createAsyncThunk("/auth/logout", async (data) => {
+    try {
+        const response = axiosInstance.get("user/logout", data);
+        toast.promise(response, {
+            loading: 'Wait! logging out your account',
+            success: (data) => {
+                return data?.data?.message;
+            },
+            error: 'Failed to logout your account'
+        });
+        return await response;
+    } catch(error) {
+        console.log(error);
+        toast.error(error?.response?.data?.message);
+    }
+})
+
 const authSlice = createSlice({
     name: "auth",
     initialState,
@@ -55,6 +72,12 @@ const authSlice = createSlice({
             state.isLoggedIn = true;
             state.role = action?.payload?.data?.userData?.role;
             state.data = action?.payload?.data?.userData;
+        })
+        .addCase(logout.fulfilled, (state) => {
+            localStorage.clear();
+            state.isLoggedIn = false;
+            state.role = "";
+            state.data = {};
         })
     }
 });

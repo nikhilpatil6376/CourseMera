@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 
 import Footer from "../components/footer";
+import { logout } from '../redux/slices/authSlice';
 
 
 function HomeLayout({ children }) {
@@ -27,11 +28,12 @@ function HomeLayout({ children }) {
         drawerSide[0].style.width = '0';
     }
 
-    function onLogout(e) {
+    async function onLogout(e) {
         e.preventDefault();
 
-        // todo
-        navigate("/");
+        const response = await dispatch(logout());
+        if(response?.payload?.data)
+            navigate("/");
     }
 
     return (
