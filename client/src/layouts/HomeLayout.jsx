@@ -64,6 +64,12 @@ function HomeLayout({ children }) {
                             </li>
                         )}
 
+                        {isLoggedIn && role === "ADMIN" && (
+                            <li>
+                                <Link to="/course/create">Create Course</Link>
+                            </li>
+                        )}
+
                         <li>
                             <Link to="/about"> About us </Link>
                         </li>
