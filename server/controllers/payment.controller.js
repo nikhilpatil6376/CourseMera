@@ -51,7 +51,7 @@ export const buySubscription = async(req, res, next) => {
         }
 
         user.subscription.id = subscription.id;
-        user.subscription.status = subscription.status;
+        user.subscription.status = subscription.status=="created" ? "active": "inactive";
 
         await user.save();
 

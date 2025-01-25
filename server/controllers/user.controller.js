@@ -69,7 +69,7 @@ const register = async (req, res, next) => {
     res.cookie('token', token, cookieOptions);
     user.password = undefined;
 
-    const userData = await User.findOne({ email }).select('fullName email role avatar');
+    const userData = await User.findOne({ email }).select('fullName email role avatar subscription');
 
     res.status(200).json({
         success: true,
@@ -98,7 +98,7 @@ const login = async (req, res, next) => {
     user.password = undefined;
     res.cookie('token', token, cookieOptions);
 
-    const userData = await User.findOne({ email }).select('fullName email role avatar');
+    const userData = await User.findOne({ email }).select('fullName email role avatar subscription');
 
     res.status(201).json({
         success: true,
