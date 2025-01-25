@@ -5,7 +5,7 @@ import axiosInstance from "../../config/axiosInstance";
 const initialState = {
     isLoggedIn: localStorage.getItem("isLoggedIn") || false,
     role: localStorage.getItem("role") || "",
-    data: localStorage.getItem("data") || {}
+    data: JSON.parse(localStorage.getItem("data")) || {}
 }
 
 export const createAccount = createAsyncThunk("/auth/signup", async (data) => {
@@ -64,22 +64,32 @@ const authSlice = createSlice({
     initialState,
     reducers: {},
     extraReducers: (builder) => {
-        builder.addCase(login.fulfilled, (state, action) => {
-            console.log(action);
-            localStorage.setItem("data", JSON.stringify(action?.payload?.data));
-            localStorage.setItem("isLoggedIn", true);
-            localStorage.setItem("role", action?.payload?.data?.userData?.role);
-            state.isLoggedIn = true;
-            state.role = action?.payload?.data?.userData?.role;
-            state.data = action?.payload?.data?.userData;
-        })
-        .addCase(logout.fulfilled, (state) => {
-            localStorage.clear();
-            state.isLoggedIn = false;
-            state.role = "";
-            state.data = {};
-        })
-    }
+        builder.
+            addCase(createAccount.fulfilled, (state, action) => {
+                console.log(action);
+                localStorage.setItem("data", JSON.stringify(action?.payload?.data));
+                localStorage.setItem("isLoggedIn", true);
+                localStorage.setItem("role", action?.payload?.data?.userData?.role);
+                state.isLoggedIn = true;
+                state.role = action?.payload?.data?.userData?.role;
+                state.data = action?.payload?.data?.userData;
+            })
+            .addCase(login.fulfilled, (state, action) => {
+                console.log(action);
+                localStorage.setItem("data", JSON.stringify(action?.payload?.data));
+                localStorage.setItem("isLoggedIn", true);
+                localStorage.setItem("role", action?.payload?.data?.userData?.role);
+                state.isLoggedIn = true;
+                state.role = action?.payload?.data?.userData?.role;
+                state.data = action?.payload?.data?.userData;
+            })
+            .addCase(logout.fulfilled, (state) => {
+                localStorage.clear();
+                state.isLoggedIn = false;
+                state.role = "";
+                state.data = {};
+            })
+        }
 });
 
 export default authSlice.reducer;
