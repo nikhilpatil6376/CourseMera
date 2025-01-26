@@ -51,13 +51,12 @@ export const buySubscription = async(req, res, next) => {
         }
 
         user.subscription.id = subscription.id;
-        user.subscription.status = subscription.status=="created" ? "active": "inactive";
-
         await user.save();
 
         res.status(200).json({
             success: true,
             message: 'Subscribed Successfully',
+            subscription_id: subscription.id
         })
 
     } catch (e) {

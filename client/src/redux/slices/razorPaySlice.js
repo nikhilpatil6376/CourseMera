@@ -39,7 +39,7 @@ export const verifyUserPayment = createAsyncThunk("/payments/verify", async (dat
             razorpay_subscription_id: data.razorpay_subscription_id,
             razorpay_signature: data.razorpay_signature
         });
-        return response.data;
+        return response;
     } catch(error) {
         toast.error(error?.response?.data?.message);
     }

@@ -2,6 +2,7 @@ import { useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import HomeLayout from "../../layouts/HomeLayout";
+
 function CourseDescription() {
     
     const { state } = useLocation();
@@ -26,7 +27,7 @@ function CourseDescription() {
                                     <span className="font-bold text-yellow-500">Instructor: {" "}</span> {state?.createdBy}
                                 </p>
                             </div>
-                            {role == "ADMIN" || data?.subsription?.status === 'active'? (
+                            {role == "ADMIN" || data?.subscription?.status === 'active'? (
                                 <button
                                     onClick={() => navigate("/course/displaylectures", {state: {...state}})}
                                     className="bg-yellow-500 text-xl rounded-md font-bold px-5 py-3 w-full hover:bg-yellow-600 transition-all ease-in-out duration-300"
