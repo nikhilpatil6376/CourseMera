@@ -23,7 +23,7 @@ export const getCourseLecture = createAsyncThunk("/course/lecture/get", async (c
 
 export const deleteCourseLecture = createAsyncThunk("/course/lecture/delete", async (data) => {
     try {
-        const response = axiosInstance.delete(`/courses?courseId=${data.courseId}&lectureId=${data.lectureId}`);
+        const response = axiosInstance.delete(`/courses/${data.courseId}/${data.lectureId}`);
         toast.promise(response, {
             loading: "Fetching course lectures",
             success: "Fetched course lectures",
