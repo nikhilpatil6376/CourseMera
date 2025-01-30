@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getAllCourses, getLecturesByCourseId, createCourse, updateCourse, deleteCourse, addLectureToCourseById } from '../controllers/course.controller.js';
+import { getAllCourses, getLecturesByCourseId, createCourse, updateCourse, deleteCourse, addLectureToCourseById, deleteLectureFromCourse } from '../controllers/course.controller.js';
 import { isLoggedIn, authorizedRoles, authorizedSubscriber } from '../middlewares/auth.middleware.js';
 import upload from '../middlewares/multer.middleware.js';
 
@@ -38,5 +38,13 @@ router
         upload.single('lecture'),
         addLectureToCourseById
     );
+
+router
+    .route('/:courseId/:lectureId')
+    .delete(
+        isLoggedIn,
+        authorizedRoles('ADMIN'), 
+        deleteLectureFromCourse
+    )
 
 export default router;
