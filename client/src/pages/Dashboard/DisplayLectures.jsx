@@ -72,7 +72,7 @@ function DisplayLectures() {
                                 Lectures List
 
                                 {role === "ADMIN" && (
-                                    <button onClick={() => navigate("/course/addlecture")} className="bg-green-400 text-white px-2 py-1 rounded-md font-semibold text-sm">
+                                    <button onClick={() => navigate("/course/addlecture", {state: {...state}})} className="bg-green-400 text-white px-2 py-1 rounded-md font-semibold text-sm">
                                         Add new lecture
                                     </button>
                                 )}
