@@ -129,7 +129,7 @@ function AddLecture() {
                             )
                         }
 
-                        <button type="submit" className="btn-primary py-1 text-lg font-semibold">
+                        <button type="submit" className="bg-green-400 text-white hover:bg-green-500 transition-all ease-in-out duration-300 rounded-sm py-2 cursor-pointer py-1 text-lg font-semibold">
                             Add new lecture
                         </button>
 
