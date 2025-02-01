@@ -31,7 +31,7 @@ function Checkout() {
         const options = {
             key: razorpayKey,
             subscription_id: subscription_id,
-            name: "Courses .pvt ltd",
+            name: "Coursemera .pvt ltd",
             description: "Subscription",
             theme: {
                 color: '#F37254'
