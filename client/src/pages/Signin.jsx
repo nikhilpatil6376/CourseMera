@@ -75,7 +75,7 @@ function Signin() {
                         Sign In
                     </button>
                     <p className="text-center">
-                            Donot have an account ? <Link to="/signup" className="cusror-pointer text-accent">Login</Link>
+                            Donot have an account ? <Link to="/signup" className="cusror-pointer text-accent">Sign Up</Link>
                     </p>
                 </form>
             </div>

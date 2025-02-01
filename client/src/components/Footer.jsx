@@ -13,16 +13,16 @@ function Footer() {
 
             {/* Social Icons */}
             <section className="flex items-center justify-center gap-5 text-2xl w-full sm:w-auto">
-                <a href="#" className="hover:text-yellow-500 transition-all ease-in-out duration-300">
+                <a href="https://www.facebook.com/profile.php?id=100010399688836" className="hover:text-yellow-500 transition-all ease-in-out duration-300">
                     <BsFacebook />
                 </a>
-                <a href="#" className="hover:text-yellow-500 transition-all ease-in-out duration-300">
+                <a href="https://www.instagram.com/nikhilpatil6376/" className="hover:text-yellow-500 transition-all ease-in-out duration-300">
                     <BsInstagram />
                 </a>
-                <a href="#" className="hover:text-yellow-500 transition-all ease-in-out duration-300">
+                <a href="https://www.linkedin.com/in/nikhil-patil-932851263/" className="hover:text-yellow-500 transition-all ease-in-out duration-300">
                     <BsLinkedin />
                 </a>
-                <a href="#" className="hover:text-yellow-500 transition-all ease-in-out duration-300">
+                <a href="https://x.com/NikhilPatil6376" className="hover:text-yellow-500 transition-all ease-in-out duration-300">
                     <BsTwitter />
                 </a>
             </section>

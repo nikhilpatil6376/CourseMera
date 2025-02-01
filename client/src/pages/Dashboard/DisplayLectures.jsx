@@ -39,7 +39,7 @@ function DisplayLectures() {
                     No Lecture Uploaded Yet
                 </div>)}
                 
-                {lectures && lectures.length > 0 && (
+                {lectures && lectures.length >= 0 && (
                     <div className="flex justify-center gap-10 w-full">
                         
                         <div className="space-y-5 w-[28rem] p-2 rounded-lg shadow-[0_0_10px_black]">

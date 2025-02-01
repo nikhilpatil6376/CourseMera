@@ -195,7 +195,7 @@ export const addLectureToCourseById = async (req, res, next) => {
         }
 
         course.lectures.push(lectureData);
-        course.numbersOfLectures = course.lectures.length;
+        course.numberOfLectures = course.lectures.length;
 
         await course.save();
 
