@@ -21,6 +21,9 @@ import Signin from './pages/Signin'
 import Signup from './pages/Signup'
 import EditProfile from './pages/User/EditProfile'
 import Profile from './pages/User/Profile'
+import ChangePassword from './pages/User/ChangePassword'
+import ForgotPassword from './pages/User/ForgotPassword'
+import ResetPassword from './pages/User/ResetPassword'
 
 function App() {
 
@@ -36,6 +39,9 @@ function App() {
       <Route element={<RequireAuth allowedRoles={["ADMIN", "USER"]} />}>
         <Route path="/user/profile" element={<Profile />} />
         <Route path="/user/editprofile" element={<EditProfile />} />
+        <Route path="/user/changepassword" element={<ChangePassword />} />
+        <Route path="/user/forgotpassword" element={<ForgotPassword />} />
+        <Route path="/user/resetpassword" element={<ResetPassword />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/checkout/success" element={<CheckoutSuccess />} />
         <Route path="/checkout/fail" element={<CheckoutFailure />} />
