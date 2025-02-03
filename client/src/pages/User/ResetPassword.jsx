@@ -22,40 +22,39 @@ function ResetPassword() {
 
     async function onFormSubmit(e) {
         e.preventDefault();
-
+    
         if (!passwords.password || !passwords.confirmPassword) {
             toast.error("Both password fields are required");
             return;
         }
-
+    
         if (passwords.password !== passwords.confirmPassword) {
             toast.error("Password and Confirm Password do not match");
             return;
         }
-
+    
         try {
-            const response = await axiosInstance.post(`user/reset-password/${resetToken}`, {
-                password: passwords.password
-            });
-
-            toast.promise(response, {
-                loading: "Resetting password...",
-                success: "Password reset successfully",
-                error: "Failed to reset password"
-            });
-
+            const response = await toast.promise(
+                axiosInstance.post(`user/reset/${resetToken}`, { password: passwords.password }),
+                {
+                    loading: "Resetting password...",
+                    success: "Password reset successfully",
+                    error: "Failed to reset password"
+                }
+            );
+    
             if (response?.data) {
                 setPasswords({
                     password: "",
                     confirmPassword: ""
                 });
-                navigate("/user/login");
+                navigate("/signin");
             }
         } catch (e) {
             toast.error(e.response?.data?.message || "Operation failed");
             console.log(e);
         }
-    }
+    }    
 
     return (
         <HomeLayout>

@@ -22,7 +22,6 @@ function ForgotPassword() {
         }
 
         try {
-            // Show loading toast
             const response = await toast.promise(
                 axiosInstance.post("user/forgot-password", { email }),
                 {
@@ -32,13 +31,11 @@ function ForgotPassword() {
                 }
             );
 
-            // Handle the response after toast is completed
             if (response?.data) {
                 setEmail("");
                 navigate("/signin");
             }
         } catch (e) {
-            // Handle error if the promise fails
             toast.error(e.response?.data?.message || "Operation failed");
             console.log(e);
         }
@@ -64,11 +61,9 @@ function ForgotPassword() {
                     <button type="submit" className="w-full bg-yellow-500 hover:bg-yellow-600 transition-all ease-in-out duration-300 rounded-sm py-2 cursor-pointer text-lg">
                         Send Reset Link
                     </button>
-                    <Link to="/signin">
-                        <p className="text-accent cursor-pointer flex items-center justify-center w-full gap-2 mt-2">
-                            Remember your password? Login here
-                        </p>
-                    </Link>
+                    <p className="text-center">
+                            Remember your password ? <Link to="/signin" className="cusror-pointer text-accent">Sign In</Link>
+                    </p>
                 </form>
             </div>
         </HomeLayout>

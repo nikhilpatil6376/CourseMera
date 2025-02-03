@@ -77,6 +77,9 @@ function Signin() {
                     <p className="text-center">
                             Donot have an account ? <Link to="/signup" className="cusror-pointer text-accent">Sign Up</Link>
                     </p>
+                    <p className="text-center">
+                            Forgot your password ? <Link to="/user/forgotpassword" className="cusror-pointer text-accent">Reset Here</Link>
+                    </p>
                 </form>
             </div>
         </HomeLayout>

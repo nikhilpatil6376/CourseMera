@@ -113,11 +113,6 @@ function ChangePassword() {
                     <button type="submit" className="w-full bg-yellow-500 hover:bg-yellow-600 transition-all ease-in-out duration-300 rounded-sm py-2 cursor-pointer text-lg">
                         Change Password
                     </button>
-                    <Link to="/user/forgotpassword">
-                        <p className="text-accent cursor-pointer flex items-center justify-center w-full gap-2 mt-2">
-                            Forgot your password? Reset here
-                        </p>
-                    </Link>
                 </form>
             </div>
         </HomeLayout>

@@ -33,6 +33,8 @@ function App() {
       <Route path='/about' element={<Aboutus />} />
       <Route path='/signup' element={<Signup />} />
       <Route path='/signin' element={<Signin />} />
+      <Route path="/user/forgotpassword" element={<ForgotPassword />} />
+      <Route path="/user/reset/:resetToken" element={<ResetPassword />} />
       <Route path='/courses' element={<CourseList />} />
       <Route path='/course/description' element={<CourseDescription />} />
 
@@ -40,8 +42,6 @@ function App() {
         <Route path="/user/profile" element={<Profile />} />
         <Route path="/user/editprofile" element={<EditProfile />} />
         <Route path="/user/changepassword" element={<ChangePassword />} />
-        <Route path="/user/forgotpassword" element={<ForgotPassword />} />
-        <Route path="/user/resetpassword" element={<ResetPassword />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/checkout/success" element={<CheckoutSuccess />} />
         <Route path="/checkout/fail" element={<CheckoutFailure />} />
