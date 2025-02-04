@@ -66,51 +66,53 @@ export const buySubscription = async(req, res, next) => {
     }
 }
 
-export const verifySubscription = async(req, res, next) => {
+export const verifySubscription = async (req, res, next) => {
     try {
         const { id } = req.user;
         const user = await User.findById(id);
 
-        if(!user) {
-            return next(
-                new AppError('Unauthorized, please login', 500)
-            )
+        if (!user) {
+            return next(new AppError("Unauthorized, please login", 401));
         }
 
-        const {
-            razorpay_payment_id, razorpay_signature, razorpay_subscription_id
-        } = req.body;
+        const { razorpay_payment_id, razorpay_signature, razorpay_subscription_id } = req.body;
+
+        if (!razorpay_payment_id || !razorpay_signature || !razorpay_subscription_id) {
+            return next(new AppError("Missing payment details", 400));
+        }
+
+        if (!process.env.RAZORPAY_SECRET) {
+            return next(new AppError("Internal server error. Please try again later.", 500));
+        }
 
         const generatedSignature = crypto
-            .createHmac('sha256', process.RAZORPAY_SECRET)
-            .update(`${razorpay_payment_id}|${razorpay_subscription_id}`);
+            .createHmac("sha256", process.env.RAZORPAY_SECRET)
+            .update(`${razorpay_payment_id}|${razorpay_subscription_id}`)
+            .digest("hex"); 
 
-        if(generatedSignature !== razorpay_signature) {
-            return next(
-                new AppError('Payment not verified, please try again', 500)
-            )
+        if (generatedSignature !== razorpay_signature) {
+            return next(new AppError("Payment not verified, please try again", 400));
         }
 
         await Payment.create({
             razorpay_payment_id,
-            razorpay_signature,   
-            razorpay_subscription_id
-        })
-            
-        user.subscription.status = 'active';
+            razorpay_signature,
+            razorpay_subscription_id,
+        });
+
+        user.subscription.status = "active";
         await user.save();
 
         res.status(200).json({
             success: true,
-            message: 'Payment verified successfully'
-        })
+            message: "Payment verified successfully",
+        });
 
     } catch (e) {
-        return next(
-            new AppError(e.message, 500)
-        )
+        return next(new AppError(e.message, 500));
     }
-}
+};
+
 
 export const cancelSubscription = async(req, res, next) => {
     try {

@@ -49,7 +49,10 @@ const userSchema = new Schema({
     },
     subscription: {
         id: String,
-        status: String
+        status: {
+            type:String,
+            default: 'inactive',
+        }
     }
 },{
     timestamps: true

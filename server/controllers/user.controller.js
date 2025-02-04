@@ -167,7 +167,7 @@ const forgotPassword = async (req, res, next) => {
 
     await user.save();
 
-    const resetPasswordUrl = `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
+    const resetPasswordUrl = `${process.env.FRONTEND_URL}/user/reset/${resetToken}`;
     const subject = 'Reset Password';
     const message = `You can reset your password by clicking <a href=${resetPasswordUrl} target="_blank">Reset your password </a>`;
     
@@ -208,12 +208,12 @@ const resetPassword = async (req, res, next) => {
             new AppError('Token is invalid or expired, please try again', 400)
         )
     }
-
+    
     user.password = password;
+    await user.save();
+    
     user.forgotPasswordExpiry = undefined;
     user.forgotPasswordToken = undefined;
-
-    await user.save();
 
     res.status(200).json({
         success: true,

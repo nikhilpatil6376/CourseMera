@@ -40,10 +40,8 @@ function Checkout() {
                 paymentDetails.razorpay_payment_id = response.razorpay_payment_id;
                 paymentDetails.razorpay_subscription_id = response.razorpay_subscription_id;
                 paymentDetails.razorpay_signature = response.razorpay_signature;
-                toast.success("payment successfull");
-                
+                await toast.success("payment successfull");
                 const res = await dispatch(verifyUserPayment(paymentDetails));
-                console.log("res on checkout", res, paymentDetails);
                 res?.payload ? navigate("/checkout/success") : navigate("/checkout/fail");
             }
         };
