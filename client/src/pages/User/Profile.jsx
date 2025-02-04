@@ -60,7 +60,7 @@ function Profile() {
                         </Link>
                     </div>
 
-                    {user?.userData?.subscription?.status === "active" && (
+                    { (user?.userData?.role !== "ADMIN" && user?.userData?.subscription?.status === "active") && (
                         <button onClick={handleCancellation} className="w-full bg-red-600 hover:bg-red-500 transition-all ease-in-out duration-300 rounded-sm font-semibold py-2 cursor-pointer text-center">
                             Cancel subscription
                         </button>
